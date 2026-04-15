@@ -68,7 +68,7 @@ Headless/CI         → U2M Token-Env (pre-obtained token)
 | `http_path` | str | Yes | SQL warehouse HTTP path |
 | `access_token` | str | PAT, U2M | Token for authentication |
 | `credentials_provider` | callable | OAuth M2M | Callable that returns callable that returns headers |
-| `_user_agent_entry` | str | Recommended | ISV partner telemetry string |
+| `user_agent_entry` | str | Recommended | ISV partner telemetry string |
 
 ---
 
@@ -124,7 +124,7 @@ conn = sql.connect(
     server_hostname="myworkspace.cloud.databricks.com",
     http_path="/sql/1.0/warehouses/abc123",
     access_token="...",
-    _user_agent_entry="YourCompany_YourProduct/1.0.0",
+    user_agent_entry="YourCompany_YourProduct/1.0.0",
 )
 ```
 
@@ -148,7 +148,7 @@ conn = sql.connect(
     server_hostname=server,
     http_path=http_path,
     access_token=token,
-    _user_agent_entry="YourCompany_YourProduct/1.0.0",
+    user_agent_entry="YourCompany_YourProduct/1.0.0",
 )
 cursor = conn.cursor()
 cursor.execute("SELECT current_user(), current_catalog()")
@@ -188,7 +188,7 @@ conn = sql.connect(
     server_hostname=server,
     http_path=http_path,
     credentials_provider=credentials_provider,
-    _user_agent_entry="YourCompany_YourProduct/1.0.0",
+    user_agent_entry="YourCompany_YourProduct/1.0.0",
 )
 ```
 
@@ -222,7 +222,7 @@ conn = sql.connect(
     server_hostname=server,
     http_path=http_path,
     access_token=access_token,
-    _user_agent_entry="YourCompany_YourProduct/1.0.0",
+    user_agent_entry="YourCompany_YourProduct/1.0.0",
 )
 ```
 
@@ -248,7 +248,7 @@ conn = sql.connect(
     server_hostname=server,
     http_path=http_path,
     access_token=access_token,
-    _user_agent_entry="YourCompany_YourProduct/1.0.0",
+    user_agent_entry="YourCompany_YourProduct/1.0.0",
 )
 ```
 
@@ -303,7 +303,7 @@ if auth_type == "pat":
         server_hostname=server,
         http_path=http_path,
         access_token=os.environ.get("DATABRICKS_TOKEN", ""),
-        _user_agent_entry="YourCompany_YourProduct/1.0.0",
+        user_agent_entry="YourCompany_YourProduct/1.0.0",
     )
 elif auth_type in ("oauth_m2m", "m2m"):
     host_url = host if host.startswith("https://") else f"https://{host}"
@@ -319,7 +319,7 @@ elif auth_type in ("oauth_m2m", "m2m"):
         server_hostname=server,
         http_path=http_path,
         credentials_provider=credentials_provider,
-        _user_agent_entry="YourCompany_YourProduct/1.0.0",
+        user_agent_entry="YourCompany_YourProduct/1.0.0",
     )
 ```
 
@@ -434,7 +434,7 @@ LIMIT 10;
 
 5. **Host normalization:** Always strip `https://` before passing to `server_hostname`.
 
-6. **User-Agent:** Use `_user_agent_entry` (with underscore prefix) in current connector versions.
+6. **User-Agent:** Use `user_agent_entry` (no underscore) for connector versions 2.9+. The legacy `_user_agent_entry` is deprecated.
 
 ---
 
@@ -445,5 +445,5 @@ LIMIT 10;
 | **Purpose** | SQL queries via warehouse | REST APIs (UC, Jobs, Clusters) |
 | **SQL Warehouse** | Required (`http_path`) | Not needed |
 | **Auth Config** | `sql.connect()` parameters | `Config()` object |
-| **User-Agent** | `_user_agent_entry` (per-connection) | `useragent.with_partner()` (global) |
+| **User-Agent** | `user_agent_entry` (per-connection, v2.9+) | `useragent.with_partner()` (global) |
 | **M2M Token Refresh** | Via SDK Config's credentials_provider | Automatic |

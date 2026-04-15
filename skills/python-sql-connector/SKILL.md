@@ -103,11 +103,11 @@ conn = sql.connect(
     server_hostname="myworkspace.cloud.databricks.com",
     http_path="/sql/1.0/warehouses/abc123",
     access_token="...",
-    _user_agent_entry="YourCompany_YourProduct/1.0.0",
+    user_agent_entry="YourCompany_YourProduct/1.0.0",
 )
 ```
 
-**Note:** Use `_user_agent_entry` parameter (underscored) for current connector versions.
+**Note:** Use `user_agent_entry` (no underscore) for connector versions 2.9+. The legacy `_user_agent_entry` (with underscore) is deprecated and will trigger a deprecation warning.
 
 ---
 
@@ -138,7 +138,7 @@ conn = sql.connect(
 | `http_path` | str | Yes | SQL warehouse HTTP path |
 | `access_token` | str | PAT, U2M | Token for authentication |
 | `credentials_provider` | callable | OAuth M2M | Callable that returns callable that returns headers |
-| `_user_agent_entry` | str | Recommended | ISV partner telemetry string |
+| `user_agent_entry` | str | Recommended | ISV partner telemetry string |
 
 ---
 
@@ -179,7 +179,7 @@ def connect_with_pat():
         server_hostname=server,
         http_path=http_path,
         access_token=token,
-        _user_agent_entry="YourCompany_YourProduct/1.0.0",
+        user_agent_entry="YourCompany_YourProduct/1.0.0",
     )
     
     cursor = conn.cursor()
@@ -224,7 +224,7 @@ def connect_with_oauth_m2m():
         server_hostname=server,
         http_path=http_path,
         credentials_provider=credentials_provider,
-        _user_agent_entry="YourCompany_YourProduct/1.0.0",
+        user_agent_entry="YourCompany_YourProduct/1.0.0",
     )
     
     cursor = conn.cursor()
@@ -341,7 +341,7 @@ def connect_with_u2m():
         server_hostname=server,
         http_path=http_path,
         access_token=access_token,
-        _user_agent_entry="YourCompany_YourProduct/1.0.0",
+        user_agent_entry="YourCompany_YourProduct/1.0.0",
     )
     
     cursor = conn.cursor()
@@ -376,7 +376,7 @@ def connect_with_token_env():
         server_hostname=server,
         http_path=http_path,
         access_token=access_token,
-        _user_agent_entry="YourCompany_YourProduct/1.0.0",
+        user_agent_entry="YourCompany_YourProduct/1.0.0",
     )
     
     cursor = conn.cursor()
@@ -485,7 +485,7 @@ def get_connection():
             server_hostname=server,
             http_path=http_path,
             access_token=os.environ.get("DATABRICKS_TOKEN", ""),
-            _user_agent_entry="YourCompany_YourProduct/1.0.0",
+            user_agent_entry="YourCompany_YourProduct/1.0.0",
         )
     
     elif auth_type in ("oauth_m2m", "m2m"):
@@ -502,7 +502,7 @@ def get_connection():
             server_hostname=server,
             http_path=http_path,
             credentials_provider=credentials_provider,
-            _user_agent_entry="YourCompany_YourProduct/1.0.0",
+            user_agent_entry="YourCompany_YourProduct/1.0.0",
         )
     
     elif auth_type in ("oauth_u2m", "u2m"):
@@ -515,7 +515,7 @@ def get_connection():
             server_hostname=server,
             http_path=http_path,
             access_token=tokens["access_token"],
-            _user_agent_entry="YourCompany_YourProduct/1.0.0",
+            user_agent_entry="YourCompany_YourProduct/1.0.0",
         )
     
     raise ValueError(f"Unknown auth type: {auth_type}")
@@ -640,7 +640,7 @@ LIMIT 10;
 
 5. **Host normalization:** SQL connector expects bare hostname without `https://`. Always strip scheme before passing to `server_hostname`.
 
-6. **User-Agent parameter:** Use `_user_agent_entry` (with underscore prefix) in current connector versions.
+6. **User-Agent parameter:** Use `user_agent_entry` (no underscore) for connector versions 2.9+. The legacy `_user_agent_entry` is deprecated.
 
 ### PKCE Flow Implementation Details
 
@@ -699,6 +699,6 @@ if not callback_received.wait(timeout=CALLBACK_TIMEOUT):
 | **SQL Warehouse** | Required (`http_path`) | Not needed |
 | **Interface** | DBAPI 2.0 cursor | Typed Python methods |
 | **Auth Config** | `sql.connect()` parameters | `Config()` object |
-| **User-Agent** | `_user_agent_entry` (per-connection) | `useragent.with_partner()` (global) |
+| **User-Agent** | `user_agent_entry` (per-connection, v2.9+) | `useragent.with_partner()` (global) |
 | **M2M Token Refresh** | Via SDK Config's credentials_provider | Automatic |
 | **U2M Browser** | Not built-in (use PKCE helper) | Config with `auth_type="external-browser"` |
