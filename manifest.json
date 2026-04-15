@@ -1,0 +1,139 @@
+{
+  "name": "databricks-partner-ai-dev-kit",
+  "version": "1.0.0",
+  "description": "PWAF-compliant Databricks partner integration skills for AI coding assistants — part of the Databricks Partner AI Dev-Kit",
+  "repository": "https://github.com/databricks-solutions/partner-ai-dev-kit",
+  "skills_count": 18,
+  "skills": [
+    {
+      "name": "databricks-isv-adding-databricks-connector",
+      "path": "skills/adding-databricks-connector/SKILL.md",
+      "description": "Add a Databricks connector to an existing project that has no Databricks integration. Use when your product already exists and you want to add Databricks as a new data source or backend.",
+      "category": "general"
+    },
+    {
+      "name": "databricks-isv-build-report",
+      "path": "skills/build-report/SKILL.md",
+      "description": "How to write a build_report.md for any PWAF connector. Captures skill traceability, sufficiency assessment, and test error/fix log. Use after implementing any connector.",
+      "category": "tooling"
+    },
+    {
+      "name": "databricks-isv-connector-structure",
+      "path": "skills/connector-structure/SKILL.md",
+      "description": "How to structure a Databricks connector (REST or Python SDK): config, connect, operations, validation. Use when designing or building a new connector.",
+      "category": "general"
+    },
+    {
+      "name": "databricks-isv-connector-testing",
+      "path": "skills/connector-testing/SKILL.md",
+      "description": "How to build and use a PWAF connector test runner (tests/run_all_tests.sh). Covers env isolation, auth types, single connector or single auth mode, parallel execution, browser tests, and report generation.",
+      "category": "testing"
+    },
+    {
+      "name": "databricks-isv-databricks-connect",
+      "path": "skills/databricks-connect/SKILL.md",
+      "description": "PWAF-compliant Databricks Connect (Python): PAT, OAuth M2M, OAuth U2M; serverless and classic compute. Use when building or testing Spark-over-Connect integrations.",
+      "category": "python"
+    },
+    {
+      "name": "databricks-isv-go-sdk",
+      "path": "skills/go-sdk/SKILL.md",
+      "description": "PWAF-compliant Databricks SDK for Go (databricks-sdk-go): PAT, OAuth M2M, U2M token-env, U2M custom OAuth app (PKCE); useragent.WithProduct/WithPartner. Use when building or testing Go SDK workspace API integrations.",
+      "category": "go"
+    },
+    {
+      "name": "databricks-isv-go-sql-driver",
+      "path": "skills/go-sql-driver/SKILL.md",
+      "description": "PWAF-compliant Databricks SQL Driver for Go (databricks-sql-go): PAT, OAuth M2M, OAuth U2M (browser + token-env + custom OAuth app PKCE), WithUserAgentEntry. Use when building or testing integrations that run SQL queries via a Databricks SQL warehouse.",
+      "category": "go"
+    },
+    {
+      "name": "databricks-isv-java-jdbc",
+      "path": "skills/java-jdbc/SKILL.md",
+      "description": "PWAF-compliant Databricks JDBC Driver (databricks-jdbc v3+): PAT, OAuth M2M, OAuth U2M (custom OAuth app, token-env). Use when building or testing Java SQL warehouse integrations.",
+      "category": "java"
+    },
+    {
+      "name": "databricks-isv-java-sdk",
+      "path": "skills/java-sdk/SKILL.md",
+      "description": "PWAF-compliant Databricks SDK for Java (databricks-sdk-java): PAT, OAuth M2M, U2M custom OAuth app, UserAgent.withProduct/withPartner. Use when building or testing Java SDK workspace API integrations.",
+      "category": "java"
+    },
+    {
+      "name": "databricks-isv-nodejs-sql-driver",
+      "path": "skills/nodejs-sql-driver/SKILL.md",
+      "description": "PWAF-compliant Databricks SQL Driver for Node.js (@databricks/sql): PAT, OAuth M2M, OAuth U2M (custom OAuth app PKCE + token-env), userAgentEntry telemetry. Use when building or testing integrations that run SQL queries via a Databricks SQL warehouse.",
+      "category": "nodejs"
+    },
+    {
+      "name": "databricks-isv-python-dbconnect",
+      "path": "skills/python-dbconnect/SKILL.md",
+      "description": "PWAF-compliant Databricks Connect for Python: PAT, OAuth M2M, OAuth U2M (PKCE + token-env), userAgent telemetry. Use when building Spark applications that run on Databricks serverless or classic compute.",
+      "category": "python"
+    },
+    {
+      "name": "databricks-isv-python-sdk",
+      "path": "skills/python-sdk/SKILL.md",
+      "description": "PWAF-compliant Databricks SDK for Python (databricks-sdk): PAT, OAuth M2M, U2M token-env, U2M custom OAuth app (PKCE); useragent.with_partner/with_product. Use when building or testing Python SDK workspace API integrations.",
+      "category": "python"
+    },
+    {
+      "name": "databricks-isv-python-sql-connector",
+      "path": "skills/python-sql-connector/SKILL.md",
+      "description": "PWAF-compliant Python SQL Connector (databricks-sql-connector): PAT, OAuth M2M, OAuth U2M (custom OAuth app PKCE + token-env), credentials_provider patterns, error handling, retry logic. Use when building Python integrations that run SQL queries via a Databricks SQL warehouse.",
+      "category": "python"
+    },
+    {
+      "name": "databricks-isv-python-sqlalchemy",
+      "path": "skills/python-sqlalchemy/SKILL.md",
+      "description": "Comprehensive SQLAlchemy + Databricks patterns: PAT/M2M/U2M authentication, User-Agent telemetry, connection URL format, error handling, and retry logic. Use when building or testing Python integrations using databricks-sqlalchemy dialect.",
+      "category": "python"
+    },
+    {
+      "name": "databricks-isv-rest-api",
+      "path": "skills/rest-api/SKILL.md",
+      "description": "REST API authentication for Databricks ISV integrations: PAT, OAuth M2M, U2M. Use when building or testing HTTP/REST integrations with Databricks.",
+      "category": "general"
+    },
+    {
+      "name": "databricks-isv-testing",
+      "path": "skills/testing/SKILL.md",
+      "description": "How to run and structure auth tests for Databricks ISV integrations: clean env per test, runner script patterns, U2M browser flows, and language-specific considerations.",
+      "category": "testing"
+    },
+    {
+      "name": "databricks-isv-u2m",
+      "path": "skills/u2m/SKILL.md",
+      "description": "U2M (user-to-machine) OAuth flows for Databricks ISV integrations: external-browser, custom-oauth-app, token-env. Covers Python, Java, Go, and Node.js implementations. Use when implementing or debugging browser-based or pre-obtained token auth.",
+      "category": "auth"
+    },
+    {
+      "name": "databricks-isv-telemetry-attribution",
+      "path": "skills/telemetry-attribution/SKILL.md",
+      "description": "PWAF User-Agent telemetry: format, per-driver configuration (Python SDK, Java SDK/JDBC, Go SDK/SQL, Node.js, REST, Databricks Connect). Use when setting up User-Agent attribution in any connector.",
+      "category": "general"
+    }
+  ],
+  "examples": [
+    { "connector": "go-sdk",              "path": "examples/go-sdk" },
+    { "connector": "go-sql-driver",       "path": "examples/go-sql-driver" },
+    { "connector": "java-jdbc",           "path": "examples/java-jdbc" },
+    { "connector": "java-sdk",            "path": "examples/java-sdk" },
+    { "connector": "nodejs-sql-driver",   "path": "examples/nodejs-sql-driver" },
+    { "connector": "python-dbconnect",    "path": "examples/python-dbconnect" },
+    { "connector": "python-sdk",          "path": "examples/python-sdk" },
+    { "connector": "python-sql-connector","path": "examples/python-sql-connector" },
+    { "connector": "python-sqlalchemy",   "path": "examples/python-sqlalchemy" },
+    { "connector": "rest-api",            "path": "examples/rest-api" }
+  ],
+  "categories": {
+    "python": "Python SDK, SQL Connector, SQLAlchemy, Databricks Connect",
+    "java": "Java SDK, JDBC Driver",
+    "go": "Go SDK, Go SQL Driver",
+    "nodejs": "Node.js SQL Driver",
+    "general": "Cross-language patterns, connector structure, REST API",
+    "auth": "Authentication flows (U2M, OAuth)",
+    "testing": "Testing patterns and validation",
+    "tooling": "Build reports, connector scaffolding tools"
+  }
+}

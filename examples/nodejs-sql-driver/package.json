@@ -1,0 +1,23 @@
+{
+  "name": "pkona-nodesql-example",
+  "version": "1.0.0",
+  "description": "PWAF-compliant Databricks SQL Driver connector example for Node.js (ISV: pkona)",
+  "main": "main.js",
+  "scripts": {
+    "start": "node main.js",
+    "start:pat": "APP_AUTH_TYPE=pat node main.js",
+    "start:m2m": "APP_AUTH_TYPE=oauth_m2m node main.js",
+    "start:u2m-token": "APP_AUTH_TYPE=u2m_token_env node main.js",
+    "start:u2m-pkce": "APP_AUTH_TYPE=u2m_custom_oauth_app node main.js"
+  },
+  "dependencies": {
+    "@databricks/sql": ">=1.5.0",
+    "dotenv": "^16.0.0",
+    "node-fetch": "^2.7.0",
+    "open": "^8.4.2"
+  },
+  "engines": {
+    "node": ">=14"
+  },
+  "license": "MIT"
+}

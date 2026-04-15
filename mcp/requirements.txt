@@ -1,0 +1,12 @@
+# Databricks PWAF MCP Server — Python dependencies
+#
+# Install:
+#   pip install -r requirements.txt
+#
+# Python 3.11+ required
+
+# MCP SDK — Model Context Protocol server framework
+mcp>=1.0.0
+
+# markdown-it-py — used by the CI skill lint check (not required at runtime)
+# markdown-it-py>=3.0.0

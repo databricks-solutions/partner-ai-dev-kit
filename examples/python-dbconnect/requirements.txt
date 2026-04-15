@@ -1,0 +1,12 @@
+# IMPORTANT: Install in an isolated virtual environment.
+# Do NOT install pyspark separately — databricks-connect ships the matching version.
+#
+#   python -m venv .venv-dbconnect
+#   source .venv-dbconnect/bin/activate
+#   pip install -r requirements.txt
+#
+# Version must match the Databricks Runtime (DBR) on your compute.
+# Example: DBR 18 → databricks-connect==18.0.*
+databricks-connect==18.0.*
+databricks-sdk>=0.20.0
+requests>=2.31.0

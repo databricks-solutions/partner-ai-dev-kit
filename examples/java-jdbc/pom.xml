@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+             http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!--
+        ISV:        pkona
+        Product:    javajdbc
+        User-Agent: pkona_javajdbc/1.0.0  (set programmatically; never user-configurable)
+    -->
+    <groupId>com.pkona</groupId>
+    <artifactId>javajdbc</artifactId>
+    <version>1.0.0</version>
+    <packaging>jar</packaging>
+
+    <name>pkona javajdbc — PWAF Databricks JDBC Connector</name>
+    <description>
+        PWAF-compliant Databricks JDBC connector (ISV: pkona).
+        Demonstrates PAT, OAuth M2M, U2M token-env, and U2M custom OAuth app (browser flow)
+        using the OSS JDBC driver v3+ and the Databricks Java SDK.
+        UserAgentEntry=pkona_javajdbc/1.0.0 is set on every JDBC connection URL.
+    </description>
+
+    <properties>
+        <maven.compiler.source>11</maven.compiler.source>
+        <maven.compiler.target>11</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
+        <!-- Databricks driver / SDK versions -->
+        <databricks.jdbc.version>3.1.1</databricks.jdbc.version>
+        <databricks.sdk.version>0.54.0</databricks.sdk.version>
+    </properties>
+
+    <dependencies>
+        <!--
+            Databricks OSS JDBC Driver v3+
+            Maven Central: com.databricks:databricks-jdbc
+            Required for all auth types.
+            Java 17+ needs: add-opens=java.base/java.nio=ALL-UNNAMED (see exec plugin below).
+        -->
+        <dependency>
+            <groupId>com.databricks</groupId>
+            <artifactId>databricks-jdbc</artifactId>
+            <version>${databricks.jdbc.version}</version>
+        </dependency>
+
+        <!--
+            Databricks Java SDK
+            Required ONLY for u2m_custom_oauth_app: DatabricksConfig external-browser flow.
+            Not needed for PAT, OAuth M2M, or u2m_token_env.
+        -->
+        <dependency>
+            <groupId>com.databricks</groupId>
+            <artifactId>databricks-sdk-java</artifactId>
+            <version>${databricks.sdk.version}</version>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.1.2</version>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId>
+                <version>3.3.0</version>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-resources-plugin</artifactId>
+                <version>3.3.1</version>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-install-plugin</artifactId>
+                <version>3.1.1</version>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-clean-plugin</artifactId>
+                <version>3.2.0</version>
+            </plugin>
+
+            <!-- Maven Compiler Plugin — Java 11 source/target -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.11.0</version>
+                <configuration>
+                    <source>11</source>
+                    <target>11</target>
+                </configuration>
+            </plugin>
+
+            <!--
+                Exec Maven Plugin
+                ──────────────────────────────────────────────────────────────
+                Run with:   mvn exec:exec
+                Do NOT use: mvn exec:java
+
+                Reason: exec:java runs in the Maven JVM. JVM startup flags such
+                as -add-opens are ignored when the JVM is already running.
+                exec:exec forks a new JVM, so -add-opens takes effect before
+                any class is loaded.
+
+                The Databricks JDBC driver v3+ bundles Apache Arrow, which uses
+                unsafe reflection into java.nio internals on Java 17+. Without
+                -add-opens=java.base/java.nio=ALL-UNNAMED the driver throws
+                InaccessibleObjectException at runtime.
+
+                The <classpath/> element is expanded by the plugin into the full
+                Maven dependency classpath so no fat-jar is required for exec:exec.
+            -->
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <version>3.1.0</version>
+                <configuration>
+                    <executable>java</executable>
+                    <arguments>
+                        <argument>--add-opens=java.base/java.nio=ALL-UNNAMED</argument>
+                        <argument>-classpath</argument>
+                        <classpath/>
+                        <argument>com.pkona.javajdbc.Main</argument>
+                    </arguments>
+                </configuration>
+            </plugin>
+
+        </plugins>
+    </build>
+</project>

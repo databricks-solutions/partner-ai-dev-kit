@@ -1,0 +1,63 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+ENV/
+env/
+.eggs/
+*.egg-info/
+dist/
+build/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Credentials and local config — never commit
+.env
+.env.*
+!.env.template
+!.env.*.template
+
+# Generated build reports — may contain workspace URLs and test output
+**/build_report.md
+
+# Node.js
+node_modules/
+
+# Java / Maven build output
+target/
+*.class
+*.jar
+
+# Go compiled binaries (examples produce a binary named after the connector)
+examples/go-sdk/gosdk
+examples/go-sql-driver/gosql
+
+# Python MCP cache
+mcp/__pycache__/
+mcp/.pytest_cache/
+mcp/tests/__pycache__/
+mcp/tools/__pycache__/
+mcp/databricks_pwaf_mcp/__pycache__/
+
+# Local/Personal files
+_local/
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.temp

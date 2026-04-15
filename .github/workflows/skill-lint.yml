@@ -1,0 +1,139 @@
+name: Skill Lint
+
+on:
+  pull_request:
+  push:
+    branches: [master, main]
+
+jobs:
+  lint:
+    name: Validate skills, rules, and manifest
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install markdown lint tool
+        run: pip install --quiet markdown-it-py
+
+      - name: Check — all SKILL.md files are valid markdown
+        run: |
+          set -euo pipefail
+          FAIL=0
+          for f in skills/*/SKILL.md; do
+            python3 -c "
+          import sys
+          from markdown_it import MarkdownIt
+          md = MarkdownIt()
+          try:
+              md.render(open('$f').read())
+          except Exception as e:
+              print(f'FAIL  $f  {e}', file=sys.stderr)
+              sys.exit(1)
+          print('PASS  $f')
+          " || FAIL=1
+          done
+          exit $FAIL
+
+      - name: Check — every skill in INDEX.md exists on disk
+        run: |
+          set -euo pipefail
+          FAIL=0
+          # Extract skill paths referenced in INDEX.md (lines containing skills/)
+          grep -o 'skills/[^)]*SKILL\.md' INDEX.md | sort -u | while read path; do
+            if [[ ! -f "$path" ]]; then
+              echo "FAIL  INDEX.md references missing file: $path"
+              FAIL=1
+            else
+              echo "PASS  $path"
+            fi
+          done
+          exit $FAIL
+
+      - name: Check — manifest.json skill count matches files on disk
+        run: |
+          set -euo pipefail
+          MANIFEST_COUNT=$(python3 -c "import json; d=json.load(open('manifest.json')); print(d['skills_count'])")
+          DISK_COUNT=$(ls skills/*/SKILL.md | wc -l | tr -d ' ')
+          echo "manifest.json skills_count : $MANIFEST_COUNT"
+          echo "SKILL.md files on disk     : $DISK_COUNT"
+          if [[ "$MANIFEST_COUNT" != "$DISK_COUNT" ]]; then
+            echo "FAIL  count mismatch — update skills_count in manifest.json"
+            exit 1
+          fi
+          echo "PASS  skill count matches"
+
+      - name: Check — every skill in manifest.json exists on disk
+        run: |
+          set -euo pipefail
+          python3 - <<'EOF'
+          import json, sys, pathlib
+          manifest = json.load(open("manifest.json"))
+          failed = []
+          for skill in manifest["skills"]:
+              p = pathlib.Path(skill["path"])
+              if not p.exists():
+                  print(f"FAIL  {skill['path']} (listed in manifest.json but not on disk)")
+                  failed.append(skill["path"])
+              else:
+                  print(f"PASS  {skill['path']}")
+          if failed:
+              sys.exit(1)
+          EOF
+
+      - name: Check — every example in manifest.json exists on disk
+        run: |
+          set -euo pipefail
+          python3 - <<'EOF'
+          import json, sys, pathlib
+          manifest = json.load(open("manifest.json"))
+          failed = []
+          for ex in manifest.get("examples", []):
+              p = pathlib.Path(ex["path"])
+              if not p.exists():
+                  print(f"FAIL  {ex['path']} (listed in manifest.json but not on disk)")
+                  failed.append(ex["path"])
+              else:
+                  print(f"PASS  {ex['path']}")
+          if failed:
+              sys.exit(1)
+          EOF
+
+      - name: Check — all SKILL.md files have skill-version header
+        run: |
+          set -euo pipefail
+          FAIL=0
+          for f in skills/*/SKILL.md; do
+            if ! grep -q 'skill-version:' "$f"; then
+              echo "FAIL  missing skill-version header: $f"
+              FAIL=1
+            else
+              echo "PASS  $f"
+            fi
+          done
+          exit $FAIL
+
+  mcp-tests:
+    name: MCP server tests (L1 unit + L2 protocol)
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install MCP test dependencies
+        run: pip install --quiet mcp pytest pytest-asyncio
+
+      - name: Run MCP tests
+        env:
+          SKILLS_ROOT: ${{ github.workspace }}
+        run: bash mcp/run_tests.sh

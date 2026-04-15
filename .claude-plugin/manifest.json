@@ -1,0 +1,9 @@
+{
+  "name": "databricks-partner-ai-dev-kit",
+  "version": "1.0.0",
+  "description": "PWAF-compliant Databricks partner integration skills — part of the Databricks Partner AI Dev-Kit. Covers authentication (PAT, OAuth M2M, U2M), telemetry, Unity Catalog, and driver patterns.",
+  "author": "Databricks",
+  "repository": "https://github.com/databricks-solutions/partner-ai-dev-kit",
+  "skills_directory": "skills",
+  "install_path": "~/.claude/skills/databricks-partner-ai-dev-kit"
+}
