@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "PWAF-compliant Databricks partner integration skills for AI coding assistants — part of the Databricks Partner AI Dev-Kit",
   "repository": "https://github.com/databricks-solutions/partner-ai-dev-kit",
-  "skills_count": 18,
+  "skills_count": 19,
   "skills": [
     {
       "name": "databricks-isv-adding-databricks-connector",
@@ -111,6 +111,12 @@
       "name": "databricks-isv-telemetry-attribution",
       "path": "skills/telemetry-attribution/SKILL.md",
       "description": "PWAF User-Agent telemetry: format, per-driver configuration (Python SDK, Java SDK/JDBC, Go SDK/SQL, Node.js, REST, Databricks Connect). Use when setting up User-Agent attribution in any connector.",
+      "category": "general"
+    },
+    {
+      "name": "databricks-partner-access-inventory",
+      "path": "skills/databricks-partner-access-inventory/SKILL.md",
+      "description": "Inspect a partner integration's code and produce a workbook of every Databricks access it makes: REST APIs (account or workspace level), SQL metadata commands, connector metadata calls, system tables and information_schema views, with OAuth scope, purpose and example. Use when asked to create a Databricks access inventory or list the APIs, scopes and system tables an integration uses.",
       "category": "general"
     }
   ],

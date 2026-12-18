@@ -1,0 +1,8 @@
+{
+  "illustrative_only": true,
+  "auth_mode": "OAuth M2M",
+  "configured_scope": "all-apis",
+  "oauth_client_id": "<partner-to-confirm>",
+  "raw_query_export": "not_specified",
+  "retention": "not_specified"
+}

@@ -1,0 +1,144 @@
+{
+  "inventory": [
+    {
+      "surface": "API",
+      "api_level": "Account",
+      "action": "GET",
+      "resource": "/api/2.0/accounts/{account_id}/workspaces",
+      "oauth_scope": "Unresolved",
+      "purpose": "List the workspaces in the connected account.",
+      "example_use_case": "A customer picks which workspaces the reliability dashboard should cover.",
+      "partner_notes": "Account-level API. Please confirm the OAuth scope requested for this account API call."
+    },
+    {
+      "surface": "API",
+      "api_level": "Workspace",
+      "action": "GET",
+      "resource": "/api/2.2/jobs/list",
+      "oauth_scope": "jobs",
+      "purpose": "Enumerate jobs for the reliability dashboard.",
+      "example_use_case": "Show the jobs configured in the connected workspace.",
+      "partner_notes": ""
+    },
+    {
+      "surface": "API",
+      "api_level": "Workspace",
+      "action": "GET",
+      "resource": "/api/2.2/jobs/get",
+      "oauth_scope": "jobs",
+      "purpose": "Retrieve the selected job configuration and task information.",
+      "example_use_case": "A user opens one job to inspect its task setup.",
+      "partner_notes": ""
+    },
+    {
+      "surface": "API",
+      "api_level": "Workspace",
+      "action": "POST",
+      "resource": "/api/2.0/sql/statements",
+      "oauth_scope": "sql",
+      "purpose": "Submit the integration SQL reports to a warehouse.",
+      "example_use_case": "Run a seven-day cost aggregation in the customer workspace.",
+      "partner_notes": ""
+    },
+    {
+      "surface": "API",
+      "api_level": "Workspace",
+      "action": "GET",
+      "resource": "/api/2.0/sql/statements/{statement_id}",
+      "oauth_scope": "sql",
+      "purpose": "Poll the statement status and receive its inline result if present.",
+      "example_use_case": "Refresh a pending cost report until the result is available.",
+      "partner_notes": ""
+    },
+    {
+      "surface": "SQL metadata command",
+      "api_level": "Not applicable",
+      "action": "SHOW SCHEMAS",
+      "resource": "{catalog}",
+      "oauth_scope": "sql",
+      "purpose": "List the schemas in the selected catalog.",
+      "example_use_case": "Populate a schema picker after the customer chooses a catalog.",
+      "partner_notes": "Please identify which catalogs can be selected."
+    },
+    {
+      "surface": "SQL metadata command",
+      "api_level": "Not applicable",
+      "action": "DESCRIBE TABLE EXTENDED",
+      "resource": "{catalog}.{schema}.{table}",
+      "oauth_scope": "sql",
+      "purpose": "Read column details and table properties for a report source table.",
+      "example_use_case": "Show column types and the owner beside a report's source table.",
+      "partner_notes": "Please identify which tables can be described."
+    },
+    {
+      "surface": "Information schema",
+      "api_level": "Not applicable",
+      "action": "SELECT",
+      "resource": "system.information_schema.tables",
+      "oauth_scope": "sql",
+      "purpose": "List visible tables and comments in the selected catalog.",
+      "example_use_case": "Populate a table picker for one selected catalog.",
+      "partner_notes": ""
+    },
+    {
+      "surface": "Information schema",
+      "api_level": "Not applicable",
+      "action": "SELECT",
+      "resource": "<current_catalog>.information_schema.columns",
+      "oauth_scope": "sql",
+      "purpose": "List columns of visible tables in the selected schema.",
+      "example_use_case": "Display column names and types while configuring a report.",
+      "partner_notes": "Please confirm the connection's current catalog."
+    },
+    {
+      "surface": "System table",
+      "api_level": "Not applicable",
+      "action": "SELECT",
+      "resource": "system.billing.usage",
+      "oauth_scope": "sql",
+      "purpose": "Aggregate billable usage by day and SKU.",
+      "example_use_case": "Show seven days of DBU consumption by SKU.",
+      "partner_notes": ""
+    },
+    {
+      "surface": "System table",
+      "api_level": "Not applicable",
+      "action": "SELECT",
+      "resource": "system.lakeflow.job_run_timeline",
+      "oauth_scope": "sql",
+      "purpose": "Read the status and timing of runs for a selected job.",
+      "example_use_case": "List failed runs for one job during the past 24 hours.",
+      "partner_notes": ""
+    },
+    {
+      "surface": "System table",
+      "api_level": "Not applicable",
+      "action": "SELECT",
+      "resource": "system.query.history",
+      "oauth_scope": "sql",
+      "purpose": "Inspect the SQL text and status for one statement during diagnosis.",
+      "example_use_case": "A user inspects one failed statement inside the customer environment.",
+      "partner_notes": ""
+    },
+    {
+      "surface": "System table",
+      "api_level": "Not applicable",
+      "action": "SELECT",
+      "resource": "system.access.table_lineage",
+      "oauth_scope": "sql",
+      "purpose": "Read downstream edges for the user-selected table.",
+      "example_use_case": "Show tables downstream of an incident-affected source table.",
+      "partner_notes": ""
+    },
+    {
+      "surface": "System table",
+      "api_level": "Not applicable",
+      "action": "SELECT",
+      "resource": "system.{schema}.{table}",
+      "oauth_scope": "sql",
+      "purpose": "Run an administrator-configured diagnostics query.",
+      "example_use_case": "A customer selects an additional system table for troubleshooting.",
+      "partner_notes": "Please identify the schema/table, columns and actual use of this dynamic query."
+    }
+  ]
+}

@@ -84,6 +84,7 @@ Copy the `skills/` folder to your AI assistant's skills directory:
 | **REST API** (any language) | [rest-api](skills/rest-api/SKILL.md) | General |
 | **U2M authentication flows** | [u2m](skills/u2m/SKILL.md) | Auth |
 | **Test runner (all auth types)** | [connector-testing](skills/connector-testing/SKILL.md) | Testing |
+| **Partner access inventory** (APIs, scopes, system tables) | [databricks-partner-access-inventory](skills/databricks-partner-access-inventory/SKILL.md) | General |
 | **Build report after implementation** | [build-report](skills/build-report/SKILL.md) | Documentation |
 
 ---

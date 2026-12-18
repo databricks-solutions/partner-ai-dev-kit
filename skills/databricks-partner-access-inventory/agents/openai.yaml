@@ -1,0 +1,4 @@
+interface:
+  display_name: "Databricks partner access inventory"
+  short_description: "Map integration code to Databricks access requests"
+  default_prompt: "Use $databricks-partner-access-inventory to inspect this integration and generate its partner access submission workbook."
