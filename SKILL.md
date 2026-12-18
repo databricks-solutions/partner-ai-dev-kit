@@ -140,6 +140,7 @@ See [skills/telemetry-attribution/SKILL.md](skills/telemetry-attribution/SKILL.m
 | [skills/nodejs-sql-driver/SKILL.md](skills/nodejs-sql-driver/SKILL.md) | Node.js SQL Driver (`@databricks/sql`): PAT, OAuth M2M (driver-native), OAuth U2M (browser); host normalization; session patterns |
 | [skills/u2m/SKILL.md](skills/u2m/SKILL.md) | U2M flows: external-browser, custom-oauth-app, token-env; M2M client_id ≠ U2M app; separate example scripts per flow |
 | [skills/testing/SKILL.md](skills/testing/SKILL.md) | Running auth tests with clean env per test |
+| [skills/databricks-partner-access-inventory/SKILL.md](skills/databricks-partner-access-inventory/SKILL.md) | Inspect a partner integration's code and produce a Databricks access inventory workbook: APIs (account/workspace), SQL metadata, system tables, OAuth scopes |
 
 ## Maven Dependencies (Java)
 
