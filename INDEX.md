@@ -34,6 +34,7 @@ Quick index of all rules and skills in this package. For layout and usage see [R
 | [build-report/SKILL.md](skills/build-report/SKILL.md) | Write build_report.md after implementing a connector: skill traceability, sufficiency assessment, test error/fix log. |
 | [telemetry-attribution/SKILL.md](skills/telemetry-attribution/SKILL.md) | PWAF User-Agent format and driver/SDK-specific telemetry configuration. |
 | [python-dbconnect/SKILL.md](skills/python-dbconnect/SKILL.md) | Python Databricks Connect: PAT, OAuth M2M, U2M; DatabricksSession builder; User-Agent. |
+| [databricks-partner-access-inventory/SKILL.md](skills/databricks-partner-access-inventory/SKILL.md) | Inspect a partner integration's code and produce a Databricks access inventory workbook: APIs (account/workspace), SQL metadata, system tables, OAuth scopes. |
 
 **Authentication patterns** (one per connector, co-located with the connector skill):
 

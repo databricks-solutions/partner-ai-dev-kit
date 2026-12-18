@@ -47,9 +47,9 @@ class TestListConnectors:
 # ── list_skills ───────────────────────────────────────────────────────────────
 
 class TestListSkills:
-    def test_returns_18_total(self):
+    def test_returns_19_total(self):
         result = skills_mod.list_skills()
-        assert len(result) == 18
+        assert len(result) == 19
 
     def test_category_filter_python(self):
         result = skills_mod.list_skills("python")

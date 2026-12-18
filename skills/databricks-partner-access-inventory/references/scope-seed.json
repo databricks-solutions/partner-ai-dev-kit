@@ -1,0 +1,15 @@
+{
+  "verified_on": "2026-11-11",
+  "purpose": "Small illustrative seed only. Revalidate against the integration's installed SDK and current public operation-to-scope documentation.",
+  "source": "https://docs.databricks.com/api/workspace/scopes",
+  "operations": [
+    {"method": "GET", "path": "/api/2.2/jobs/list", "operation": "List Jobs", "scope": "jobs"},
+    {"method": "GET", "path": "/api/2.2/jobs/get", "operation": "Get Job", "scope": "jobs"},
+    {"method": "POST", "path": "/api/2.0/sql/statements", "operation": "Execute Statement", "scope": "sql"},
+    {"method": "GET", "path": "/api/2.0/sql/statements/{statement_id}", "operation": "Get Statement Result", "sdk_method": "statement_execution.get_statement", "scope": "sql"}
+  ],
+  "route_sources": [
+    "https://github.com/databricks/databricks-sdk-py/blob/main/databricks/sdk/service/jobs.py",
+    "https://github.com/databricks/databricks-sdk-py/blob/main/databricks/sdk/service/sql.py"
+  ]
+}

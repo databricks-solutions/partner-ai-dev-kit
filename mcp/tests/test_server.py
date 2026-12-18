@@ -76,13 +76,13 @@ async def test_list_connectors_each_has_connector_key(mcp_session):
 # ── list_skills_tool ──────────────────────────────────────────────────────────
 
 @pytest.mark.asyncio
-async def test_list_skills_no_filter_returns_18(mcp_session):
+async def test_list_skills_no_filter_returns_19(mcp_session):
     async with mcp_session() as session:
         result = await session.call_tool("list_skills_tool", {"category": ""})
         assert not result.isError
         data = parse_tool_response(result)
         assert isinstance(data, list)
-        assert len(data) == 18
+        assert len(data) == 19
 
 
 @pytest.mark.asyncio

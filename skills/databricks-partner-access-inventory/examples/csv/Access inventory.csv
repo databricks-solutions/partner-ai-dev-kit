@@ -1,0 +1,15 @@
+﻿Surface,API level,Action,Endpoint / Table / Information schema,OAuth scope,Purpose,Example use case,Partner Notes
+API,Account,GET,/api/2.0/accounts/{account_id}/workspaces,Unresolved,List the workspaces in the connected account.,A customer picks which workspaces the reliability dashboard should cover.,Account-level API. Please confirm the OAuth scope requested for this account API call.
+API,Workspace,GET,/api/2.2/jobs/list,jobs,Enumerate jobs for the reliability dashboard.,Show the jobs configured in the connected workspace.,
+API,Workspace,GET,/api/2.2/jobs/get,jobs,Retrieve the selected job configuration and task information.,A user opens one job to inspect its task setup.,
+API,Workspace,POST,/api/2.0/sql/statements,sql,Submit the integration SQL reports to a warehouse.,Run a seven-day cost aggregation in the customer workspace.,
+API,Workspace,GET,/api/2.0/sql/statements/{statement_id},sql,Poll the statement status and receive its inline result if present.,Refresh a pending cost report until the result is available.,
+SQL metadata command,Not applicable,SHOW SCHEMAS,{catalog},sql,List the schemas in the selected catalog.,Populate a schema picker after the customer chooses a catalog.,Please identify which catalogs can be selected.
+SQL metadata command,Not applicable,DESCRIBE TABLE EXTENDED,{catalog}.{schema}.{table},sql,Read column details and table properties for a report source table.,Show column types and the owner beside a report's source table.,Please identify which tables can be described.
+Information schema,Not applicable,SELECT,system.information_schema.tables,sql,List visible tables and comments in the selected catalog.,Populate a table picker for one selected catalog.,
+Information schema,Not applicable,SELECT,<current_catalog>.information_schema.columns,sql,List columns of visible tables in the selected schema.,Display column names and types while configuring a report.,Please confirm the connection's current catalog.
+System table,Not applicable,SELECT,system.billing.usage,sql,Aggregate billable usage by day and SKU.,Show seven days of DBU consumption by SKU.,
+System table,Not applicable,SELECT,system.lakeflow.job_run_timeline,sql,Read the status and timing of runs for a selected job.,List failed runs for one job during the past 24 hours.,
+System table,Not applicable,SELECT,system.query.history,sql,Inspect the SQL text and status for one statement during diagnosis.,A user inspects one failed statement inside the customer environment.,
+System table,Not applicable,SELECT,system.access.table_lineage,sql,Read downstream edges for the user-selected table.,Show tables downstream of an incident-affected source table.,
+System table,Not applicable,SELECT,system.{schema}.{table},sql,Run an administrator-configured diagnostics query.,A customer selects an additional system table for troubleshooting.,"Please identify the schema/table, columns and actual use of this dynamic query."

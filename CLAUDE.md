@@ -36,7 +36,8 @@ databricks-partner-ai-dev-kit/
 │   ├── odbc/                    # authentication.md
 │   ├── u2m/
 │   ├── testing/
-│   └── build-report/
+│   ├── build-report/
+│   └── databricks-partner-access-inventory/
 ├── prompts/              # Ready-to-use build prompts (one per connector)
 └── examples/             # 10 complete working connector implementations
     ├── python-sdk/

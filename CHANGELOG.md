@@ -10,6 +10,13 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html):
 
 ---
 
+## [Unreleased]
+
+### Added
+- **`databricks-partner-access-inventory`** skill: inspects an integration's code and produces a workbook of every Databricks access it makes (REST APIs classified as account or workspace level, SQL metadata commands, connector metadata calls, system tables, information_schema views) with OAuth scope, purpose and example. Includes offline scanner and exporter scripts.
+
+---
+
 ## [1.0.0] — 2026-04-01
 
 ### Added
